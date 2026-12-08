@@ -324,7 +324,7 @@ function persistCloud(){
   }).catch(e=>{saveFailed=true;status('Save failed: '+e.message);applyReadOnly()}).finally(()=>{pendingSaves--})
 }
 $('login').onclick=async()=>{if(!client)return status('Connection unavailable');$('login').disabled=true;try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)return status(error.message);$('password').value='';user=data.user;await loadCloud()}finally{$('login').disabled=false}};
-$('logout').onclick=async()=>{await queue;await client.auth.signOut();generation++;user=null;lock();status('Signed out')};$('reloadCloud').onclick=async()=>{await queue;await loadCloud()};lock();
+$('logout').onclick=async()=>{await queue;await client.auth.signOut({scope:'local'});generation++;user=null;lock();status('Signed out')};$('reloadCloud').onclick=async()=>{await queue;await loadCloud()};lock();
 let restoring=false;
 async function restoreLogin(){
   if(!client||restoring||user||!$('login').hidden&&$('login').disabled)return;
